@@ -9,7 +9,6 @@ type BalanceMessage={msg_type?:string;balance?:{balance:number;currency:string;l
 
 const DERIV_CLIENT_ID="3558E1HyvplSVbGF7R8l5";
 const CALLBACK_URL="https://tryssvrwzffaqfrcbaux.supabase.co/functions/v1/deriv-oauth-callback";
-const CALLBACK_ORIGIN="https://tryssvrwzffaqfrcbaux.supabase.co";
 const CALLBACK_FUNCTION=CALLBACK_URL;
 const markets=[
   ["Volatility 10","R_10"],["Volatility 25","R_25"],["Volatility 50","R_50"],["Volatility 75","R_75"],["Volatility 100","R_100"],
@@ -106,7 +105,7 @@ export default function DerivConnection({onBack}:{onBack:()=>void}){
   useEffect(()=>{
     const onMessage=async(event:MessageEvent<OAuthMessage>)=>{
       const authPopup=popup.current;
-      if(event.origin!==CALLBACK_ORIGIN||!authPopup||event.source!==authPopup)return;
+      if(event.origin!==window.location.origin||!authPopup||event.source!==authPopup)return;
       const data=event.data;
       if(!data||data.type!=="deriv-oauth-callback")return;
       authPopup.close();popup.current=null;
