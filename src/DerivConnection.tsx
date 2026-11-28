@@ -20,7 +20,7 @@ const markets=[
 function base64Url(bytes:Uint8Array){
   let binary="";
   bytes.forEach(byte=>{binary+=String.fromCharCode(byte);});
-  return btoa(binary).replace(/\\+/g,"-").replace(/\\//g,"_").replace(/=+$/,"");
+  return btoa(binary).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 }
 function randomValue(length=32){
   const bytes=new Uint8Array(length);
